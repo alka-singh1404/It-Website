@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Function</h1>
+
+    <div class="greet"></div>
+    <button id="btn">submit</button>
+    <p id="mes"></p>
+
+    <div id="popup" style="display: none;background: #eee;padding: 20px;">
+        welcome alka
+    </div>
+<h2 id="typing"></h2>
+
+
+
+<div id="loader">Loading...</div>
+<div id="content" style="display:none;">
+  Main Content
+</div>
+
+<button id="send">Send Otp</button>
+<h2 id="typings"></h2>
+<p id="blink">I am Alka</p>
+<h2 id="num">0</h2>
+<h2 id="slide"></h2>
+<h2 id="progress">0%</h2>
+<div id="box" style="width:100px;height:100px;"></div>
+<h2>User Manager</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="number" id="age" placeholder="Enter Age">
+<input type="text" id="role" placeholder="Enter Role">
+
+<button id="addUser">Add User</button>
+
+<hr>
+
+<ul id="userList"></ul>
+    <script>
+
+let users = []; // array of objects
+
+document.getElementById("addUser").addEventListener("click", function () {
+
+  let name = document.getElementById("name").value;
+  let age = document.getElementById("age").value;
+  let role = document.getElementById("role").value;
+
+  // object creation
+  let user = {
+    name: name,
+    age: age,
+    role: role
+  };
+ users.push(user); // store object in array
+
+  displayUsers();
+});
+
+function displayUsers() {
+  let list = document.getElementById("userList");
+  list.innerHTML = "";
+
+  users.forEach(function (user) {
+    let li = document.createElement("li");
+    li.innerText = `${user.name} | ${user.age} | ${user.role}`;
+    list.appendChild(li);
+  });
+}
+// 🔍 Dry Run (Ste
+
+// const user={
+//     "full-name":"Avinash Malhotra",
+//     profile:"FullStack Developer",
+//     location:"Noida, Delhi NCR", 
+//     pincode:201301,    
+// };
+   
+//     user.profile;         // return "FullStack Developer"
+//     user.location;        // return "Noida, Delhi NCR"
+//     user.pincode; 
+
+
+//       const car={};        
+// console.log(typeof car); 
+// let dd = new Date().getHours();
+
+
+// console.log(dd);
+
+
+
+
+
+
+
+
+
+
+let colors = ["red", "blue", "green"];
+  let l = 0;
+
+  setInterval(() => {
+    box.style.background = colors[l];
+    l = (l + 1) % colors.length;
+  }, 1000);
+
+
+
+          let p = 0;
+  setInterval(() => {
+    if (p <= 100) {
+      progress.innerText = p + "%";
+      p++;
+    }
+  }, 50);
+ let slides = ["Home", "About", "Contact"];
+  let s = 0;
+
+  setInterval(() => {
+    slide.innerText = slides[s];
+    s = (s + 1) % slides.length;
+  }, 1500);
+//  setInterval(() => {
+//     blink.style.visibility =
+//       blink.style.visibility === "hidden" ? "visible" : "hidden";
+//   }, 500);
+
+
+
+
+
+
+
+// let shalu= 0;
+//   setInterval(() => {
+//     document.getElementById("num").innerText = ++shalu;
+
+   
+//   }, 1000);
+
+
+let d=setInterval(()=>{
+    let time=new Date().toLocaleDateString();
+    console.log(time);
+
+
+    if (count === 5) {
+    clearInterval(d);
+  }
+
+
+ 
+
+},1000)
+
+
+
+
+
+
+
+
+
+
+
+let count = 0;
+let ids = setInterval(() => {
+  console.log("Running");
+  count++;
+
+
+  if (count === 5) {
+    clearInterval(ids);
+  }
+}, 1000);
+
+ let send=document.getElementById("send")
+
+ send.addEventListener("click",()=>{
+    send.disabled=true;
+    send.innerText="Please wait";
+
+
+
+
+    setTimeout(()=>{
+        send.disabled=false;
+        send.innerText="send otp"
+        document.getElementById("typings").innerText="send succesful"
+    },3000);
+ });
+
+ setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("content").style.display = "block";
+  }, 2000);
+let typing = document.getElementById("typing");
+let text ="hello my name is alka singh"
+
+let i=0;
+
+function typetext(){
+    if(i<text.length){
+        typing.innerHTML +=text[i];
+        i++;
+        setTimeout(typetext,120)
+
+    }
+}
+typetext();
+
+
+        let popups = document.getElementById("mes");
+        setTimeout(() => {
+            popups.innerText = "i am alka singh"
+        }, 2000);
+
+
+        let popup = document.getElementById("popup");
+
+        setTimeout(() => {
+
+            popup.style.display = "block";
+            popup.style.color = "green"
+
+        }, 3000)
+
+
+        let btn = document.getElementById("btn")
+        let msg = document.getElementById("mes")
+
+        btn.addEventListener("click", () => {
+            setTimeout(() => {
+                msg.innerText = "form submited succesfull";
+            }, 2000);
+        });
+
+        //     function greet(name) {
+        //     return "Hello, " + name + "!";
+        //     }
+
+        //     function evensum(n) {
+        //     let sum = 0;
+        //     for (let i = 1; i <= n; i=i+2) {
+        //         sum += i;
+        //     }   
+
+        //     return sum;
+        //     }
+        //     console.log(greet("Alice")); // Output: Hello, Alice!
+        //    console.log(evensum(6)); // Output: 30
+
+        //    function countvowels(str) {
+
+        //     let count = 0;
+        //     for(let i=0; i<str.length; i++){
+        //     let char = str[i]       
+        //     if(char === 'a' || char === 'e' || char === 'i' || char === 'o' || char === 'u'){
+        //         count++;
+        //     }
+
+        //     }
+        //     return count;
+        //      }
+
+
+        // console.log(countvowels("Hello World")); // Output: 3
+
+
+        function maxarr(arr) {
+            let max = arr[0];
+            for (let i = 0; i < arr.length; i++) {
+                let num = arr[i];
+                if (num > max) {
+                    max = num
+                }
+
+            }
+            return max
+        }
+
+        console.log(maxarr([90, 67, 58, 899]))
+
+
+        function findlongestword(arr) {
+            let longest = arr[0];
+            for (let i = 0; i < arr.length; i++) {
+                let word = arr[i];
+                if (word.length > longest.length) {
+                    longest = word
+                }
+
+            }
+            return longest
+        }
+
+        console.log(findlongestword(["hii", "hello", "javascript", "welcome to my world"]))
+
+        const greet = "Hello, i am Avinash Malhotra";
+        let counter = 0;
+        const id = setInterval(() => {
+            document.querySelector(".greet").innerHTML += greet.charAt(counter++);
+            if (counter == greet.length) { clearInterval(id) }
+        }, 100);
+
+
+
+        function showDate() {
+            document.querySelector(".date").innerHTML = new Date().toLocaleString()
+        }
+
+        showDate();
+        setInterval(showDate, 0);
+        setTimeout(() => {
+            loader.style.display = "none";
+        }, 3000);
+
+    </script>
+</body>
+
+</html>
